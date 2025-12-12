@@ -2,53 +2,94 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<title>XO 對電腦棋</title>
+<title>🧁 XO 甜點棋 🍩</title>
 
 <style>
+/* 這是甜點風格的 CSS 樣式 */
 body {
     font-family: "Microsoft JhengHei", sans-serif;
     text-align: center;
-    background-color: #f2f2f2;
+    background-color: #ffe0f0; /* 粉嫩底色 */
+    background-image: url('https://www.transparenttextures.com/patterns/cream-pixels.png'); /* 奶油像素紋理 (可替換為自己的圖片) */
+    color: #6a053c; /* 深粉色文字 */
 }
 h1 {
-    color: #333;
+    color: #8c0a5a; /* 甜點標題色 */
+    font-size: 3em;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7); /* 添加陰影，讓標題更突出 */
+}
+#status {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4a032d;
+    margin-bottom: 15px;
 }
 .board {
-    /* 這是讓 9 個格子排成 3x3 棋盤的關鍵樣式 */
-    width: 300px;
-    height: 300px;
+    width: 330px; /* 稍微大一點點 */
+    height: 330px;
     margin: 20px auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 5px;
+    gap: 8px; /* 格子之間間隙大一點，像蛋糕分層 */
+    background-color: #fffacd; /* 淺黃色，像蛋糕底座 */
+    border: 8px solid #ffb6c1; /* 粉色邊框，像糖霜 */
+    border-radius: 15px; /* 圓角，更像甜點 */
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2); /* 甜點立體感 */
 }
 .cell {
-    /* 確保每個格子有背景和邊框，以便看得見 */
-    background-color: white;
-    border: 2px solid #888;
-    font-size: 2em;
+    background-color: #fffafa; /* 白色小方塊，像糖果或小蛋糕 */
+    border: 3px solid #ffd7e0; /* 淺粉色邊框 */
+    border-radius: 10px; /* 圓角 */
+    font-size: 3.5em; /* 放大符號 */
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.2s ease-in-out; /* 更流暢的過渡效果 */
+    font-weight: bold;
+    color: #8c0a5a; /* 預設符號顏色，會被 JS 覆蓋 */
 }
 .cell:hover {
-    background-color: #e0e0e0;
+    background-color: #ffe0f0; /* 懸停時顏色變深，像融化 */
+    transform: scale(1.05); /* 輕微放大 */
 }
+.cell.X-player { /* X 的顏色和陰影 */
+    color: #ff69b4; /* 熱粉色 */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+.cell.O-player { /* O 的顏色和陰影 */
+    color: #ffd700; /* 金黃色 */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
 .controls {
-    margin-top: 10px;
+    margin-top: 25px;
+}
+.controls button {
+    background-color: #ff8c00; /* 橘色按鈕，像焦糖 */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.controls button:hover {
+    background-color: #ff6347; /* 懸停時顏色變深 */
+    transform: translateY(-2px); /* 輕微上浮 */
 }
 </style>
 
 </head>
 <body>
-<h1>XO 對電腦棋</h1>
-<div id="status">玩家 (X) 先手</div>
+<h1>🍰 井字棋大挑戰 🍦</h1>
+<div id="status">準備好了嗎？玩家 (🍓) 先手！</div>
 <div id="board" class="board"></div>
 <div class="controls">
-<button onclick="resetGame()">重開一局</button>
+<button onclick="resetGame()">再來一局！</button>
 </div>
 <script src="script.js"></script>
 </body>
